@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>BitPlay - Stream Torrents Inside the Browser</title>
+    <title>BitPlay - 在浏览器内流畅播放Torrent</title>
     <meta
       name="description"
       content="BitPlay is a web-based torrent streaming application that allows you to stream torrents directly in your browser."
@@ -71,25 +71,25 @@
               <circle cx="17" cy="17" r="3"></circle>
               <circle cx="7" cy="7" r="3"></circle>
             </svg>
-            Settings
+            设置
           </button>
         </div>
       </div>
       <h1
         class="mb-8 text-3xl leading-[1.2] md:text-5xl max-w-xl text-center font-semibold bg-gradient-to-r from-primary to-[#00CCFF] text-transparent bg-clip-text"
       >
-        Stream torrents with ease
+        轻松播放Torrent
       </h1>
       <div id="search-wrapper" class="hidden w-full">
         <form id="search-form" class="w-full flex items-center gap-3">
           <input
             class="file:text-foreground placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input/30 border-input flex w-full min-w-0 rounded-md border bg-transparent px-3 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive h-12 overflow-ellipsis overflow-hidden"
-            placeholder="Search..."
+            placeholder="搜索..."
             id="search"
             name="search"
             type="search"
           />
-          <button class="btn" type="submit">Search</button>
+          <button class="btn" type="submit">搜索</button>
         </form>
         <div
           id="search-result"
@@ -98,10 +98,10 @@
           <table class="w-full caption-bottom text-sm">
             <thead>
               <tr class="bg-muted text-muted-foreground border-b">
-                <th class="p-3 text-left">Name</th>
-                <th class="p-3 text-left">Indexer</th>
-                <th class="p-3 text-left">Size</th>
-                <th class="p-3 text-left">Seeders</th>
+                <th class="p-3 text-left">名称</th>
+                <th class="p-3 text-left">索引器</th>
+                <th class="p-3 text-left">大小</th>
+                <th class="p-3 text-left">做种数</th>
                 <th class="p-3 text-left w-[10px]"></th>
               </tr>
             </thead>
@@ -111,14 +111,14 @@
             >
               <tr>
                 <td colspan="5" class="py-10 px-6 text-center">
-                  No results found
+                  未找到结果
                 </td>
               </tr>
             </tbody>
             <tfoot class="hidden">
               <tr>
                 <td colspan="5" class="py-10 px-6 text-center">
-                  No results found
+                  未找到结果
                 </td>
               </tr>
             </tfoot>
@@ -128,14 +128,14 @@
         <div
           class="w-full my-4 text-center text-sm font-semibold text-accent-foreground"
         >
-          OR
+          或者
         </div>
       </div>
       <form id="torrent-form" class="w-full flex items-center gap-3">
         <div class="relative w-full">
           <input
             class="file:text-foreground placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input/30 border-input flex w-full min-w-0 rounded-md border bg-transparent px-3 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive h-12 pr-12 overflow-ellipsis overflow-hidden"
-            placeholder="Magnet link"
+            placeholder="磁力链接"
             id="magnet"
             name="magnet"
           />
@@ -166,7 +166,7 @@
             </svg>
           </button>
         </div>
-        <button class="btn" type="submit">Play Now</button>
+        <button class="btn" type="submit">立即播放</button>
       </form>
       <div
         id="demo_torrent"
@@ -189,7 +189,7 @@
           ></path>
           <rect x="2" y="6" width="14" height="12" rx="2"></rect>
         </svg>
-        Try Demo with Sintel (CC Movie)
+        试看演示视频 Sintel (知识共享电影)
       </div>
       <div
         id="torrent_file_wrapper"
@@ -212,8 +212,8 @@
           <line x1="12" x2="12" y1="3" y2="15"></line>
         </svg>
         <span class="text-sm text-accent-foreground font-bold"
-          >Drag and drop your torrent file here, or
-          <span class="text-primary">Browse</span>
+          >拖拽您的torrent文件到此处，或
+          <span class="text-primary">浏览</span>
         </span>
         <input
           type="file"
@@ -232,7 +232,7 @@
         class="p-6 bg-background rounded-xl shadow-lg w-full max-w-lg m-auto border z-[2]"
       >
         <div class="flex items-center justify-between mb-6">
-          <h1 class="text-xl font-semibold">Settings</h1>
+          <h1 class="text-xl font-semibold">设置</h1>
           <button id="close-settings" type="button">
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -273,7 +273,7 @@
               <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
               <path d="M2 12h20"></path>
             </svg>
-            <span>Proxy</span>
+            <span>代理</span>
           </button>
           <button
             class="tab-btn flex items-center gap-2 px-4 py-2 rounded-lg transition-colors bg-muted border"
@@ -340,23 +340,23 @@
                 class="dot absolute size-5 bg-white rounded-full shadow left-[1px] top-[1px] transition"
               ></div>
             </div>
-            <span class="ml-3 text-muted-foreground"> Enable Proxy </span>
+            <span class="ml-3 text-muted-foreground"> 启用代理 </span>
           </label>
           <div class="flex flex-col gap-2">
             <label
               for="proxy"
               class="text-muted-foreground text-sm font-semibold"
-              >Enter a SOCKS5 Proxy URL
+              >输入SOCKS5代理URL
             </label>
             <input
               type="text"
               id="proxyUrl"
-              placeholder="socks5://username:password@host:port"
+              placeholder="socks5://用户名:密码@主机:端口"
               class="file:text-foreground placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input/30 border-input flex w-full min-w-0 rounded-md border bg-transparent px-3 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive h-10 pr-12 overflow-ellipsis overflow-hidden"
             />
           </div>
           <div id="proxy-result" class="hidden items-center gap-2">
-            <span class="text-muted-foreground">IP Address:</span
+            <span class="text-muted-foreground">IP地址:</span
             ><span class="output-ip text-primary"></span>
           </div>
           <div class="flex gap-2">
@@ -383,10 +383,10 @@
                 <path d="m16 2 6 6"></path>
                 <path d="M12 16H4"></path>
               </svg>
-              <span>Test Proxy</span>
+              <span>测试代理</span>
             </button>
             <button type="submit" class="btn flex-1 !h-11">
-              Save Settings
+              保存设置
             </button>
           </div>
         </form>
@@ -408,13 +408,13 @@
                 class="dot absolute size-5 bg-white rounded-full shadow left-[1px] top-[1px] transition"
               ></div>
             </div>
-            <span class="ml-3 text-muted-foreground"> Enable Prowlarr </span>
+            <span class="ml-3 text-muted-foreground"> 启用Prowlarr </span>
           </label>
           <div class="flex flex-col gap-2">
             <label
               for="prowlarrHost"
               class="text-muted-foreground text-sm font-semibold"
-              >Prowlarr Host</label
+              >Prowlarr主机</label
             >
             <input
               type="text"
@@ -427,12 +427,12 @@
             <label
               for="prowlarrApiKey"
               class="text-muted-foreground text-sm font-semibold"
-              >API Key</label
+              >API密钥</label
             >
             <input
               type="text"
               id="prowlarrApiKey"
-              placeholder="Your Prowlarr API key"
+              placeholder="您的Prowlarr API密钥"
               class="file:text-foreground placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input/30 border-input flex w-full min-w-0 rounded-md border bg-transparent px-3 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive h-10 pr-12 overflow-ellipsis overflow-hidden"
             />
           </div>
@@ -460,10 +460,10 @@
                 <path d="m16 2 6 6"></path>
                 <path d="M12 16H4"></path>
               </svg>
-              <span>Test Connection</span>
+              <span>测试连接</span>
             </button>
             <button type="submit" class="btn flex-1 !h-11">
-              Save Settings
+              保存设置
             </button>
           </div>
         </form>
@@ -485,13 +485,13 @@
                 class="dot absolute size-5 bg-white rounded-full shadow left-[1px] top-[1px] transition"
               ></div>
             </div>
-            <span class="ml-3 text-muted-foreground"> Enable Jackett </span>
+            <span class="ml-3 text-muted-foreground"> 启用Jackett </span>
           </label>
           <div class="flex flex-col gap-2">
             <label
               for="jackettHost"
               class="text-muted-foreground text-sm font-semibold"
-              >Jackett Host</label
+              >Jackett主机</label
             >
             <input
               type="text"
@@ -504,12 +504,12 @@
             <label
               for="jackettApiKey"
               class="text-muted-foreground text-sm font-semibold"
-              >API Key</label
+              >API密钥</label
             >
             <input
               type="text"
               id="jackettApiKey"
-              placeholder="Your Jackett API key"
+              placeholder="您的Jackett API密钥"
               class="file:text-foreground placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input/30 border-input flex w-full min-w-0 rounded-md border bg-transparent px-3 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive h-10 pr-12 overflow-ellipsis overflow-hidden"
             />
           </div>
@@ -537,10 +537,10 @@
                 <path d="m16 2 6 6"></path>
                 <path d="M12 16H4"></path>
               </svg>
-              <span>Test Connection</span>
+              <span>测试连接</span>
             </button>
             <button type="submit" class="btn flex-1 !h-11">
-              Save Settings
+              保存设置
             </button>
           </div>
         </form>

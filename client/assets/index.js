@@ -91,7 +91,7 @@ videojs.registerPlugin('doubleTapFF', doubleTapFF);
 
     if (!magnet) {
       butterup.toast({
-        message: "Please enter a magnet link",
+        message: "请输入一个磁力链接",
         location: "top-right",
         icon: true,
         dismissable: true,
@@ -126,18 +126,18 @@ videojs.registerPlugin('doubleTapFF', doubleTapFF);
     if (!res.ok) {
       const err = await res.json();
       butterup.toast({
-        message: err.error || "Something went wrong",
+        message: err.error || "出现错误",
         location: "top-right",
         icon: true,
         dismissable: true,
         type: "error",
       });
       form.querySelector("button[type=submit]").removeAttribute("disabled");
-      form.querySelector("button[type=submit]").innerHTML = "Play Now";
+      form.querySelector("button[type=submit]").innerHTML = "立即播放";
       form.querySelector("button[type=submit]").classList.remove("loader");
       searchResults.querySelectorAll("#play-torrent").forEach((el) => {
         el.removeAttribute("disabled");
-        el.innerHTML = "Watch";
+        el.innerHTML = "观看";
         el.classList.remove("loader");
       });
       return;
@@ -149,18 +149,18 @@ videojs.registerPlugin('doubleTapFF', doubleTapFF);
     if (!filesRes.ok) {
       const err = await filesRes.json();
       butterup.toast({
-        message: err.error || "Something went wrong",
+        message: err.error || "出现错误",
         location: "top-right",
         icon: true,
         dismissable: true,
         type: "error",
       });
       form.querySelector("button[type=submit]").removeAttribute("disabled");
-      form.querySelector("button[type=submit]").innerHTML = "Play Now";
+      form.querySelector("button[type=submit]").innerHTML = "立即播放";
       form.querySelector("button[type=submit]").classList.remove("loader");
       document.querySelectorAll("#play-torrent").forEach((el) => {
         el.removeAttribute("disabled");
-        el.innerHTML = "Watch";
+        el.innerHTML = "观看";
         el.classList.remove("loader");
       });
       return;
@@ -175,18 +175,18 @@ videojs.registerPlugin('doubleTapFF', doubleTapFF);
 
     if (!videoFiles.length) {
       butterup.toast({
-        message: "No video file found",
+        message: "未找到视频文件",
         location: "top-right",
         icon: true,
         dismissable: true,
         type: "error",
       });
       form.querySelector("button[type=submit]").removeAttribute("disabled");
-      form.querySelector("button[type=submit]").innerHTML = "Play Now";
+      form.querySelector("button[type=submit]").innerHTML = "立即播放";
       form.querySelector("button[type=submit]").classList.remove("loader");
       document.querySelectorAll("#play-torrent").forEach((el) => {
         el.removeAttribute("disabled");
-        el.innerHTML = "Watch";
+        el.innerHTML = "观看";
         el.classList.remove("loader");
       });
       return;
@@ -262,7 +262,7 @@ videojs.registerPlugin('doubleTapFF', doubleTapFF);
         player.on("error", (e) => {
           console.error(e);
           butterup.toast({
-            message: "Something went wrong",
+            message: "出现错误",
             location: "top-right",
             icon: true,
             dismissable: true,
@@ -306,11 +306,11 @@ videojs.registerPlugin('doubleTapFF', doubleTapFF);
     }, 300);
 
     form.querySelector("button[type=submit]").removeAttribute("disabled");
-    form.querySelector("button[type=submit]").innerHTML = "Play Now";
+    form.querySelector("button[type=submit]").innerHTML = "立即播放";
     form.querySelector("button[type=submit]").classList.remove("loader");
     document.querySelectorAll("#play-torrent").forEach((el) => {
       el.removeAttribute("disabled");
-      el.innerHTML = "Watch";
+      el.innerHTML = "观看";
       el.classList.remove("loader");
     });
   });
@@ -435,7 +435,7 @@ videojs.registerPlugin('doubleTapFF', doubleTapFF);
         <td>${result.leechers}/${result.seeders}</td>
         <td><button id="play-torrent" type="button" class="btn small" data-magnet="${
           result.downloadUrl || result.magnetUrl
-        }">Watch</button></td>
+        }">观看</button></td>
       `;
       searchResults.querySelector("tbody").appendChild(resultDiv);
     });
@@ -470,7 +470,7 @@ videojs.registerPlugin('doubleTapFF', doubleTapFF);
     const query = e.target.querySelector("#search").value;
     if (!query) {
       butterup.toast({
-        message: "Please enter a search query",
+        message: "请输入搜索关键词",
         location: "top-right",
         icon: true,
         dismissable: true,
@@ -509,7 +509,7 @@ videojs.registerPlugin('doubleTapFF', doubleTapFF);
       .then(async (res) => {
         if (!res.ok) {
           const err = await res.json();
-          throw new Error(res.error || "Failed to fetch search results");
+          throw new Error(res.error || "获取搜索结果失败");
         }
         return res.json();
       })
@@ -523,9 +523,9 @@ videojs.registerPlugin('doubleTapFF', doubleTapFF);
         updateSearchResults();
       })
       .catch((error) => {
-        console.error("There was a problem with the fetch operation:", error);
+        console.error("获取操作出现问题:", error);
         butterup.toast({
-          message: error.message || "Failed to fetch search results",
+          message: error.message || "获取搜索结果失败",
           location: "top-right",
           icon: true,
           dismissable: true,
@@ -539,7 +539,7 @@ videojs.registerPlugin('doubleTapFF', doubleTapFF);
         e.target
           .querySelector("button[type=submit]")
           .classList.remove("loader");
-        e.target.querySelector("button[type=submit]").innerHTML = "Search";
+        e.target.querySelector("button[type=submit]").innerHTML = "搜索";
       });
   });
 
@@ -550,7 +550,7 @@ videojs.registerPlugin('doubleTapFF', doubleTapFF);
 
     if (!prowlarrHost || !prowlarrApiKey) {
       butterup.toast({
-        message: "Please enter Prowlarr host and API key",
+        message: "请输入Prowlarr主机地址和API密钥",
         location: "top-right",
         icon: true,
         dismissable: true,
@@ -560,7 +560,7 @@ videojs.registerPlugin('doubleTapFF', doubleTapFF);
     }
 
     prowlarrTestBtn.setAttribute("disabled", "disabled");
-    prowlarrTestBtn.querySelector("span").innerHTML = "Testing...";
+    prowlarrTestBtn.querySelector("span").innerHTML = "测试中...";
     
     const response = await fetch("/api/v1/prowlarr/test", {
       method: "POST",
@@ -571,14 +571,14 @@ videojs.registerPlugin('doubleTapFF', doubleTapFF);
     const data = await response.json();
     if (!response.ok) {
       butterup.toast({
-        message: data.error || "Failed to test Prowlarr connection",
+        message: data.error || "测试Prowlarr连接失败",
         location: "top-right",
         icon: true,
         dismissable: true,
         type: "error",
       });
       prowlarrTestBtn.removeAttribute("disabled");
-      prowlarrTestBtn.querySelector("span").innerHTML = "Test Connection";
+      prowlarrTestBtn.querySelector("span").innerHTML = "测试连接";
       return false;
     }
 
@@ -591,7 +591,7 @@ videojs.registerPlugin('doubleTapFF', doubleTapFF);
     });
 
     prowlarrTestBtn.removeAttribute("disabled");
-    prowlarrTestBtn.querySelector("span").innerHTML = "Test Connection";
+    prowlarrTestBtn.querySelector("span").innerHTML = "测试连接";
 
     return true;
   }
@@ -607,7 +607,7 @@ videojs.registerPlugin('doubleTapFF', doubleTapFF);
 
     if (!jackettHost || !jackettApiKey) {
       butterup.toast({
-        message: "Please enter Jackett host and API key",
+        message: "请输入Jackett主机地址和API密钥",
         location: "top-right",
         icon: true,
         dismissable: true,
@@ -617,7 +617,7 @@ videojs.registerPlugin('doubleTapFF', doubleTapFF);
     }
 
     jackettTestBtn.setAttribute("disabled", "disabled");
-    jackettTestBtn.querySelector("span").innerHTML = "Testing...";
+    jackettTestBtn.querySelector("span").innerHTML = "测试中...";
     
     const response = await fetch("/api/v1/jackett/test", {
       method: "POST",
@@ -628,19 +628,19 @@ videojs.registerPlugin('doubleTapFF', doubleTapFF);
     const data = await response.json();
     if (!response.ok) {
       butterup.toast({
-        message: data.error || "Failed to test Jackett connection",
+        message: data.error || "测试Jackett连接失败",
         location: "top-right",
         icon: true,
         dismissable: true,
         type: "error",
       });
       jackettTestBtn.removeAttribute("disabled");
-      jackettTestBtn.querySelector("span").innerHTML = "Test Connection";
+      jackettTestBtn.querySelector("span").innerHTML = "测试连接";
       return false;
     }
 
     butterup.toast({
-      message: "Jackett settings are valid",
+      message: "Jackett设置有效",
       location: "top-right",
       icon: true,
       dismissable: true,
@@ -648,7 +648,7 @@ videojs.registerPlugin('doubleTapFF', doubleTapFF);
     });
 
     jackettTestBtn.removeAttribute("disabled");
-    jackettTestBtn.querySelector("span").innerHTML = "Test Connection";
+    jackettTestBtn.querySelector("span").innerHTML = "测试连接";
 
     return true;
   }
@@ -663,7 +663,7 @@ videojs.registerPlugin('doubleTapFF', doubleTapFF);
 
     if (!proxyUrl) {
       butterup.toast({
-        message: "Please enter a proxy URL",
+        message: "请输入代理URL",
         location: "top-right",
         icon: true,
         dismissable: true,
@@ -673,7 +673,7 @@ videojs.registerPlugin('doubleTapFF', doubleTapFF);
     }
 
     proxyBtn.setAttribute("disabled", "disabled");
-    proxyBtn.querySelector("span").innerHTML = "Testing...";
+    proxyBtn.querySelector("span").innerHTML = "测试中...";
 
     const response = await fetch("/api/v1/proxy/test", {
       method: "POST",
@@ -685,19 +685,19 @@ videojs.registerPlugin('doubleTapFF', doubleTapFF);
 
     if (!response.ok) {
       butterup.toast({
-        message: data.error || "Failed to test Proxy connection",
+        message: data.error || "代理连接测试失败",
         location: "top-right",
         icon: true,
         dismissable: true,
         type: "error",
       });
       proxyBtn.removeAttribute("disabled");
-      proxyBtn.querySelector("span").innerHTML = "Test Proxy";
+      proxyBtn.querySelector("span").innerHTML = "测试代理";
       return false;
     }
 
     butterup.toast({
-      message: "Proxy url is valid",
+      message: "代理URL有效",
       location: "top-right",
       icon: true,
       dismissable: true,
@@ -705,7 +705,7 @@ videojs.registerPlugin('doubleTapFF', doubleTapFF);
     });
 
     proxyBtn.removeAttribute("disabled");
-    proxyBtn.querySelector("span").innerHTML = "Test Proxy";
+    proxyBtn.querySelector("span").innerHTML = "测试代理";
 
     if (data?.origin) {
       document.querySelector("#proxy-result").classList.remove("hidden");
@@ -739,7 +739,7 @@ videojs.registerPlugin('doubleTapFF', doubleTapFF);
       }
 
       submitButton.classList.add("loader");
-      submitButton.innerHTML = "Saving...";
+      submitButton.innerHTML = "保存中...";
 
       const body = {
         enableProxy,
@@ -756,7 +756,7 @@ videojs.registerPlugin('doubleTapFF', doubleTapFF);
 
       if (!response.ok) {
         butterup.toast({
-          message: data.error || "Failed to save settings",
+          message: data.error || "保存设置失败",
           location: "top-right",
           icon: true,
           dismissable: true,
@@ -764,7 +764,7 @@ videojs.registerPlugin('doubleTapFF', doubleTapFF);
         });
       } else {
         butterup.toast({
-          message: "Proxy settings saved successfully",
+          message: "代理设置保存成功",
           location: "top-right",
           icon: true,
           dismissable: true,
@@ -780,7 +780,7 @@ videojs.registerPlugin('doubleTapFF', doubleTapFF);
 
       submitButton.removeAttribute("disabled");
       submitButton.classList.remove("loader");
-      submitButton.innerHTML = "Save Settings";
+      submitButton.innerHTML = "保存设置";
     });
 
   document
@@ -803,7 +803,7 @@ videojs.registerPlugin('doubleTapFF', doubleTapFF);
       }
 
       submitButton.classList.add("loader");
-      submitButton.innerHTML = "Saving...";
+      submitButton.innerHTML = "保存中...";
 
       const body = {
         enableProwlarr,
@@ -820,7 +820,7 @@ videojs.registerPlugin('doubleTapFF', doubleTapFF);
       const data = await response.json();
       if (!response.ok) {
         butterup.toast({
-          message: data.error || "Failed to save settings",
+          message: data.error || "保存设置失败",
           location: "top-right",
           icon: true,
           dismissable: true,
@@ -828,7 +828,7 @@ videojs.registerPlugin('doubleTapFF', doubleTapFF);
         });
       } else {
         butterup.toast({
-          message: "Prowlarr settings saved successfully",
+          message: "Prowlarr设置保存成功",
           location: "top-right",
           icon: true,
           dismissable: true,
@@ -852,7 +852,7 @@ videojs.registerPlugin('doubleTapFF', doubleTapFF);
 
       submitButton.removeAttribute("disabled");
       submitButton.classList.remove("loader");
-      submitButton.innerHTML = "Save Settings";
+      submitButton.innerHTML = "保存设置";
     });
 
   document
@@ -875,7 +875,7 @@ videojs.registerPlugin('doubleTapFF', doubleTapFF);
     }
 
     submitButton.classList.add("loader");
-    submitButton.innerHTML = "Saving...";
+    submitButton.innerHTML = "保存中...";
 
     const body = {
       enableJackett,
@@ -892,7 +892,7 @@ videojs.registerPlugin('doubleTapFF', doubleTapFF);
     const data = await response.json();
     if (!response.ok) {
       butterup.toast({
-        message: data.error || "Failed to save settings",
+        message: data.error || "保存设置失败",
         location: "top-right",
         icon: true,
         dismissable: true,
@@ -900,7 +900,7 @@ videojs.registerPlugin('doubleTapFF', doubleTapFF);
       });
     } else {
       butterup.toast({
-        message: "Jackett settings saved successfully",
+        message: "Jackett设置保存成功",
         location: "top-right",
         icon: true,
         dismissable: true,
@@ -924,7 +924,7 @@ videojs.registerPlugin('doubleTapFF', doubleTapFF);
 
     submitButton.removeAttribute("disabled");
     submitButton.classList.remove("loader");
-    submitButton.innerHTML = "Save Settings";
+    submitButton.innerHTML = "保存设置";
   });
 
   document.querySelector("#torrent_file").addEventListener("change", (e) => {
@@ -940,7 +940,7 @@ videojs.registerPlugin('doubleTapFF', doubleTapFF);
         .then(async (res) => {
           if (!res.ok) {
             const err = await res.json();
-            throw new Error(err.error || "Failed to upload torrent file");
+            throw new Error(err.error || "上传torrent文件失败");
           }
           return res.json();
         })
@@ -951,9 +951,9 @@ videojs.registerPlugin('doubleTapFF', doubleTapFF);
             .dispatchEvent(new Event("submit"));
         })
         .catch((error) => {
-          console.error("There was a problem with the fetch operation:", error);
+          console.error("获取操作出现问题:", error);
           butterup.toast({
-            message: error.message || "Failed to upload torrent file",
+            message: error.message || "上传torrent文件失败",
             location: "top-right",
             icon: true,
             dismissable: true,
@@ -996,7 +996,7 @@ videojs.registerPlugin('doubleTapFF', doubleTapFF);
           .then(async (res) => {
             if (!res.ok) {
               const err = await res.json();
-              throw new Error(err.error || "Failed to upload torrent file");
+              throw new Error(err.error || "上传torrent文件失败");
             }
             return res.json();
           })
@@ -1008,11 +1008,11 @@ videojs.registerPlugin('doubleTapFF', doubleTapFF);
           })
           .catch((error) => {
             console.error(
-              "There was a problem with the fetch operation:",
+              "获取操作出现问题:",
               error
             );
             butterup.toast({
-              message: error.message || "Failed to upload torrent file",
+              message: error.message || "上传torrent文件失败",
               location: "top-right",
               icon: true,
               dismissable: true,
@@ -1021,7 +1021,7 @@ videojs.registerPlugin('doubleTapFF', doubleTapFF);
           });
       } else {
         butterup.toast({
-          message: "Please drop a valid torrent file",
+          message: "请拖放有效的torrent文件",
           location: "top-right",
           icon: true,
           dismissable: true,
@@ -1035,7 +1035,7 @@ videojs.registerPlugin('doubleTapFF', doubleTapFF);
   fetch("/api/v1/settings")
     .then((res) => {
       if (!res.ok) {
-        throw new Error("Network response was not ok");
+        throw new Error("网络响应不正常");
       }
       return res.json();
     })
@@ -1075,6 +1075,6 @@ videojs.registerPlugin('doubleTapFF', doubleTapFF);
       }
     })
     .catch((error) => {
-      console.error("There was a problem with the fetch operation:", error);
+      console.error("获取操作出现问题:", error);
     });
 })();
